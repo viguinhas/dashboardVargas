@@ -41,6 +41,7 @@ import {
   openBoardContextMenu,
 } from "../guard-board-context-menu";
 import TaskCardContextMenuContent from "../task-card-context-menu/task-card-context-menu-content";
+import { extractCardPreview } from "./extract-card-preview";
 import { useTaskCardClick } from "./use-task-card-click";
 import { useTouchDragMenu } from "./use-touch-drag-menu";
 
@@ -95,6 +96,10 @@ function TaskCardContent({
   const showIdRow = showTaskNumbers || showAssignees || isTaskSelected;
 
   const cardFields = useTaskCardFields(task.projectId, task.id);
+  const preview = useMemo(
+    () => extractCardPreview(task.description, 2),
+    [task.description],
+  );
 
   const { data: workspaceUsers } = useGetActiveWorkspaceUsers(workspaceId);
 
@@ -216,7 +221,35 @@ function TaskCardContent({
               {task.title}
             </div>
 
+            {preview.text && (
+              <div className="mt-1.5 line-clamp-3 whitespace-pre-line break-words text-xs leading-4.5 text-muted-foreground">
+                {preview.text}
+              </div>
+            )}
+
+            {preview.images.length > 0 && (
+              <div
+                className={cn(
+                  "mt-2 grid gap-1.5",
+                  preview.images.length > 1 ? "grid-cols-2" : "grid-cols-1",
+                )}
+              >
+                {preview.images.map((src) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="h-24 w-full rounded-md border border-border/60 object-cover"
+                  />
+                ))}
+              </div>
+            )}
+
             <div className="mt-2.5 flex flex-wrap items-center gap-1 empty:hidden">
+              {showLabels && (
+                <LabelChips task={task} workspaceId={workspaceId} />
+              )}
               {!taskIsCompleted && (
                 <>
                   {showPriority && hasPriority && <PriorityChip task={task} />}
@@ -234,9 +267,6 @@ function TaskCardContent({
                     externalLinks={task.externalLinks}
                     className={cn(taskChipClass, "bg-transparent font-normal")}
                   />
-                  {showLabels && (
-                    <LabelChips task={task} workspaceId={workspaceId} />
-                  )}
                   <CardFieldList
                     fields={cardFields}
                     max={2}

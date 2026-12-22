@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { House, Mail } from "lucide-react";
+import { House, Mail, Tag } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -36,6 +36,11 @@ export function NavMain() {
 
   const navItems: NavItem[] = [
     { title: t("navigation:sidebar.home"), icon: House, url: homeUrl },
+    {
+      title: t("tasks:properties.labels"),
+      icon: Tag,
+      url: "/dashboard/settings/workspace/labels",
+    },
   ];
 
   // Invitations to other workspaces only matter while one is waiting.
