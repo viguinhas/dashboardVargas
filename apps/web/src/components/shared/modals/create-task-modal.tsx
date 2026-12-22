@@ -103,6 +103,7 @@ type CreateTaskModalProps = {
 type Priority = "no-priority" | "low" | "medium" | "high" | "urgent";
 
 type LabelColor =
+  | "white"
   | "gray"
   | "dark-gray"
   | "purple"
@@ -147,6 +148,11 @@ function CreateTaskModalContent({
   const labelColors = useMemo(
     () =>
       [
+        {
+          value: "white" as LabelColor,
+          labelKey: "white" as const,
+          color: "#ffffff",
+        },
         {
           value: "gray" as LabelColor,
           labelKey: "stone" as const,

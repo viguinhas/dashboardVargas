@@ -144,6 +144,7 @@
 				"discardButton": "Discard task",
 				"untitledTask": "Untitled task",
 				"labelColors": {
+					"white": "White",
 					"stone": "Stone",
 					"slate": "Slate",
 					"lavender": "Lavender",
@@ -3617,6 +3618,7 @@
 				"createSuccess": "Label created and added",
 				"createError": "Failed to create label",
 				"colors": {
+					"white": "White",
 					"stone": "Stone",
 					"slate": "Slate",
 					"lavender": "Lavender",
@@ -5066,6 +5068,7 @@
 				"urgent": "Urgent"
 			},
 			"labelColor": {
+				"white": "White",
 				"stone": "Stone",
 				"slate": "Slate",
 				"lavender": "Lavender",

@@ -20,6 +20,7 @@ import { toast } from "@/lib/toast";
 import type Task from "@/types/task";
 
 const labelColors = [
+  { value: "white", key: "white", color: "#ffffff" },
   { value: "gray", key: "stone", color: "var(--color-stone-500)" },
   { value: "dark-gray", key: "slate", color: "var(--color-slate-500)" },
   { value: "purple", key: "lavender", color: "var(--color-violet-500)" },

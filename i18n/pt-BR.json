@@ -139,6 +139,7 @@
 				"discardButton": "Descartar tarefa",
 				"untitledTask": "Tarefa sem título",
 				"labelColors": {
+					"white": "Branco",
 					"stone": "Pedra",
 					"slate": "Ardósia",
 					"lavender": "Lavanda",
@@ -3657,6 +3658,7 @@
 				"createSuccess": "Etiqueta criada e adicionada",
 				"createError": "Falha ao criar etiqueta",
 				"colors": {
+					"white": "Branco",
 					"stone": "Pedra",
 					"slate": "Ardósia",
 					"lavender": "Lavanda",
@@ -4884,7 +4886,8 @@
 				"sky": "Céu",
 				"slate": "Ardósia",
 				"stone": "Pedra",
-				"terracotta": "Terracota"
+				"terracotta": "Terracota",
+				"white": "Branco"
 			},
 			"priority": {
 				"high": "Alta",

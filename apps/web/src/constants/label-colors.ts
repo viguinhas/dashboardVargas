@@ -1,4 +1,5 @@
 const labelColors = [
+  { value: "white", label: "White", color: "#ffffff" },
   { value: "gray", label: "Stone", color: "var(--color-stone-500)" },
   { value: "dark-gray", label: "Slate", color: "var(--color-slate-500)" },
   { value: "purple", label: "Lavender", color: "var(--color-violet-500)" },
