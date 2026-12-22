@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dashboard-vargas
+    runtime: docker
+    dockerfilePath: ./Dockerfile.kaneo
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "5173"
+      - key: DATABASE_POOL_MAX
+        value: "5"
+      - key: KANEO_CLIENT_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
