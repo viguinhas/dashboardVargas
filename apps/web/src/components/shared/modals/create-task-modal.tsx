@@ -1,6 +1,5 @@
 import { useLocation, useParams } from "@tanstack/react-router";
 import {
-  CalendarIcon,
   CircleAlert,
   Check,
   FolderKanban,
@@ -28,8 +27,6 @@ import {
 } from "@/components/custom-fields/missing-required-fields";
 import type { CustomFieldDefinition } from "@/components/project/custom-fields/types";
 import TaskDescriptionEditor from "@/components/task/task-description-editor";
-import TaskDueDatePicker from "@/components/task/task-due-date-picker";
-import { TaskRecurrenceBadge } from "@/components/task/task-recurrence-badge";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -47,7 +44,6 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { DatePickerMenu } from "@/components/common/date-picker/date-picker-menu";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -75,7 +71,6 @@ import useGetProjectMembers from "@/hooks/queries/workspace-users/use-get-projec
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import { uploadDraftAsset } from "@/lib/upload-draft-asset";
-import { formatDateMedium } from "@/lib/format";
 import { getInitials } from "@/lib/get-initials";
 import { isComposing } from "@/lib/is-composing";
 import { resolveLabelColor } from "@/lib/label-color";
@@ -249,8 +244,6 @@ function CreateTaskModalContent({
   const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [dueDate, setDueDate] = useState<Date | undefined>(undefined);
   const [recurrence, setRecurrence] = useState<TaskRecurrence | null>(null);
-  const [startDateOpen, setStartDateOpen] = useState(false);
-  const [dueDateOpen, setDueDateOpen] = useState(false);
   const [projectOpen, setProjectOpen] = useState(false);
   const [priorityOpen, setPriorityOpen] = useState(false);
   const [assigneeOpen, setAssigneeOpen] = useState(false);
@@ -962,41 +955,6 @@ function CreateTaskModalContent({
                 }}
               />
 
-              <Popover open={startDateOpen} onOpenChange={setStartDateOpen}>
-                <PopoverTrigger asChild>
-                  <button
-                    type="button"
-                    className={cn(
-                      "flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors border border-border hover:bg-accent/50",
-                      startDate
-                        ? "bg-accent/30 text-foreground"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    <CalendarIcon className="w-3.5 h-3.5" />
-                    <span>
-                      {startDate
-                        ? formatDateMedium(startDate)
-                        : t("common:modals.createTask.startDate")}
-                    </span>
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-65 p-0" align="start">
-                  <DatePickerMenu
-                    label={t("common:modals.createTask.startDate")}
-                    placeholder={t("tasks:datePicker.startDatePlaceholder")}
-                    clearLabel={t("common:modals.createTask.clearStartDate")}
-                    value={startDate ?? null}
-                    onChange={(date) => {
-                      setStartDate(date ?? undefined);
-                      setStartDateOpen(false);
-                    }}
-                    bounds={dueDate ? { after: dueDate } : undefined}
-                    formatLimit={(date) => t("tasks:due.fullDate", { date })}
-                  />
-                </PopoverContent>
-              </Popover>
-
               <Popover open={priorityOpen} onOpenChange={setPriorityOpen}>
                 <PopoverTrigger asChild>
                   <button
@@ -1122,44 +1080,6 @@ function CreateTaskModalContent({
                       </button>
                     ))}
                   </div>
-                </PopoverContent>
-              </Popover>
-
-              <Popover open={dueDateOpen} onOpenChange={setDueDateOpen}>
-                <PopoverTrigger asChild>
-                  <button
-                    type="button"
-                    className={cn(
-                      "flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors border border-border hover:bg-accent/50",
-                      dueDate || recurrence
-                        ? "bg-accent/30 text-foreground"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    <CalendarIcon className="w-3.5 h-3.5" />
-                    <span>
-                      {dueDate
-                        ? formatDateMedium(dueDate)
-                        : t("common:modals.createTask.dueDate")}
-                    </span>
-                    <TaskRecurrenceBadge task={{ recurrence }} asText />
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-65 p-0" align="start">
-                  <TaskDueDatePicker
-                    label={t("common:modals.createTask.dueDate")}
-                    clearLabel={t("tasks:popover.dueDate.clear")}
-                    dueDate={dueDate ?? null}
-                    startDate={startDate}
-                    recurrence={recurrence}
-                    onDateChange={(date) => {
-                      setDueDate(date ?? undefined);
-                      // Keep a repeating task's picker open to show its upcoming dates.
-                      if (!recurrence || !date) setDueDateOpen(false);
-                    }}
-                    onRecurrenceChange={setRecurrence}
-                    canSetRecurrence={canSetRecurrence}
-                  />
                 </PopoverContent>
               </Popover>
 

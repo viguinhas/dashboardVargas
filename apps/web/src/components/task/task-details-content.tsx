@@ -20,7 +20,6 @@ import { SubtaskLinkPicker } from "./subtask-link-picker";
 import TaskRelations from "./task-relations";
 import TaskSubtasks from "./task-subtasks";
 import TaskTitle from "./task-title";
-import { TaskTimeTracking } from "./task-time-tracking";
 
 type TaskDetailsContentProps = {
   taskId: string | undefined;
@@ -123,7 +122,6 @@ export default function TaskDetailsContent({
           projectId={projectId}
           workspaceId={workspaceId}
         />
-        <TaskTimeTracking key={taskId} taskId={taskId} />
         <ExternalLinksAccordion
           taskId={taskId}
           externalLinks={externalLinks as ExternalLink[]}

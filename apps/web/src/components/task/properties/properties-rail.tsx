@@ -1,22 +1,16 @@
-import { Calendar, CalendarDays } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import icons from "@/constants/project-icons";
 import { getColumnIcon } from "@/lib/column";
 import { cn } from "@/lib/cn";
-import { formatDateShort } from "@/lib/format";
 import { getPriorityLabel } from "@/lib/i18n/domain";
 import { getPriorityIcon } from "@/lib/priority";
 import { TaskCustomFieldRows } from "../custom-fields/task-custom-field-rows";
 import TaskAssigneePopover from "../task-assignee-popover";
-import TaskDueDatePopover from "../task-due-date-popover";
 import TaskLabelsPopover from "../task-labels-popover";
 import TaskMovePopover from "../task-move-popover";
 import TaskPriorityPopover from "../task-priority-popover";
-import { TaskRecurrenceBadge } from "../task-recurrence-badge";
-import TaskStartDatePopover from "../task-start-date-popover";
 import TaskStatusPopover from "../task-status-popover";
 import { AssigneeAvatar } from "./assignee-avatar";
-import { dueDateTextClass } from "./due-date-text-class";
 import { LabelsValue } from "./labels-value";
 import { PropertyRow } from "./property-row";
 import { PropertyValue } from "./property-value";
@@ -36,7 +30,7 @@ export function PropertiesRail({
   className,
 }: PropertiesRailProps) {
   const { t } = useTranslation();
-  const { task, project, labels, status, assignee, dueStatus, canMoveTask } =
+  const { task, project, labels, status, assignee, canMoveTask } =
     useTaskProperties(taskId, projectId, workspaceId);
 
   if (!task) return null;
@@ -111,47 +105,6 @@ export function PropertiesRail({
               <LabelsValue labels={labels} />
             </PropertyValue>
           </TaskLabelsPopover>
-        </PropertyRow>
-
-        <PropertyRow label={t("tasks:properties.dates")} align="start">
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <TaskStartDatePopover task={task}>
-              <PropertyValue className="flex-none">
-                <CalendarDays className="text-muted-foreground" />
-                <span
-                  className={cn(
-                    "truncate",
-                    !task.startDate && "text-muted-foreground",
-                  )}
-                >
-                  {task.startDate
-                    ? formatDateShort(task.startDate)
-                    : t("tasks:properties.start")}
-                </span>
-              </PropertyValue>
-            </TaskStartDatePopover>
-            <TaskDueDatePopover task={task}>
-              <PropertyValue
-                data-task-action="dueDate"
-                className={cn("flex-none", dueDateTextClass[dueStatus])}
-              >
-                <Calendar
-                  className={cn(!task.dueDate && "text-muted-foreground")}
-                />
-                <span
-                  className={cn(
-                    "truncate",
-                    !task.dueDate && "text-muted-foreground",
-                  )}
-                >
-                  {task.dueDate
-                    ? formatDateShort(task.dueDate)
-                    : t("tasks:dueDate.label")}
-                </span>
-                <TaskRecurrenceBadge task={task} asText />
-              </PropertyValue>
-            </TaskDueDatePopover>
-          </div>
         </PropertyRow>
 
         <PropertyRow label={t("tasks:properties.project")}>

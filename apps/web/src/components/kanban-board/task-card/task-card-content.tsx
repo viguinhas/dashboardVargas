@@ -3,7 +3,6 @@ import { Trash2Icon } from "lucide-react";
 import { memo, type TouchEvent, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TaskPullRequests } from "@/components/task/task-pull-requests";
-import { TaskRecurrenceBadge } from "@/components/task/task-recurrence-badge";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -19,7 +18,6 @@ import { CardFieldList } from "@/components/custom-fields/card-field-list";
 import { CheckboxMark } from "@/components/custom-fields/checkbox-mark";
 import { AssigneeButton } from "@/components/task-chips/assignee-button";
 import { ChecklistChip } from "@/components/task-chips/checklist-chip";
-import { DueDateChip } from "@/components/task-chips/due-date-chip";
 import { LabelChips } from "@/components/task-chips/label-chips";
 import { PriorityChip } from "@/components/task-chips/priority-chip";
 import { SubtasksChip } from "@/components/task-chips/subtasks-chip";
@@ -78,7 +76,6 @@ function TaskCardContent({
   const {
     showAssignees,
     showPriority,
-    showDueDates,
     showLabels,
     showTaskNumbers,
     showTaskItemCounts,
@@ -223,8 +220,6 @@ function TaskCardContent({
               {!taskIsCompleted && (
                 <>
                   {showPriority && hasPriority && <PriorityChip task={task} />}
-                  {showDueDates && <DueDateChip task={task} />}
-                  <TaskRecurrenceBadge task={task} />
                 </>
               )}
               <TaskParentIndicators

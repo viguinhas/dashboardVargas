@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { PluginIcon } from "@/components/plugins/plugin-icon";
 import { cn } from "@/lib/cn";
-import { pluginLayoutId } from "@/lib/plugins/plugin-layout-id";
-import { useProjectPluginViews } from "@/lib/plugins/runtime/use-project-plugin-views";
 import { layoutColumns } from "./layout-columns";
 import {
   type ProjectRoute,
@@ -33,19 +30,13 @@ export function LayoutSwitch({
 }: LayoutSwitchProps) {
   const { t } = useTranslation();
   const goToView = useGoToProjectView({ workspaceId, projectId, currentRoute });
-  const pluginViews = useProjectPluginViews(workspaceId, projectId);
-  const layouts: LayoutOption[] = [
-    ...TASK_LAYOUTS.map(({ id, labelKey, icon: Icon }) => ({
-      id,
-      label: t(labelKey),
-      icon: <Icon className="size-4" />,
-    })),
-    ...pluginViews.map((view) => ({
-      id: pluginLayoutId(view),
-      label: view.title,
-      icon: <PluginIcon icon={view.icon} className="size-4" />,
-    })),
-  ];
+  const layouts: LayoutOption[] = TASK_LAYOUTS.filter(
+    ({ id }) => id !== "calendar",
+  ).map(({ id, labelKey, icon: Icon }) => ({
+    id,
+    label: t(labelKey),
+    icon: <Icon className="size-4" />,
+  }));
 
   return (
     <div
