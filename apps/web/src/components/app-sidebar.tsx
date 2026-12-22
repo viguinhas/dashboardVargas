@@ -14,7 +14,6 @@ import {
   SidebarHeader,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { VersionDisplay } from "@/components/version-display";
 import { WorkspaceSwitcher } from "@/components/workspace-switcher";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -42,12 +41,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavProjects />
       </SidebarContent>
       <SidebarFooter>
-        <NavSecondary />
-        <TrialCard />
-        <div className="flex items-center justify-between">
-          <VersionDisplay />
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <NavSecondary />
+          </div>
           <ThemeToggleDropdown />
         </div>
+        <TrialCard />
       </SidebarFooter>
     </Sidebar>
   );

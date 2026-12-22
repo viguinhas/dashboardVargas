@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { CircleCheck, House, Inbox, Mail, Puzzle, Users } from "lucide-react";
+import { House, Mail } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,13 +10,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { usePendingInvitations } from "@/hooks/queries/invitation/use-pending-invitations";
-import useGetNotifications from "@/hooks/queries/notification/use-get-notifications";
-import useGetAssignedTasks from "@/hooks/queries/task/use-get-assigned-tasks";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { cn } from "@/lib/cn";
-import { usePlugins } from "@/lib/plugins/runtime/plugins-context";
-import { selectContributions } from "@/lib/plugins/runtime/select-contributions";
-import { usePluginLabel } from "@/lib/plugins/runtime/use-plugin-label";
 
 type NavItem = {
   title: string;
@@ -34,46 +29,13 @@ export function NavMain() {
     select: (location) => location.pathname.replace(/\/+$/, ""),
   });
   const { data: invitations = [] } = usePendingInvitations();
-  const { data: notifications = [] } = useGetNotifications(workspace?.id);
-  const { data: assignedTasks } = useGetAssignedTasks(workspace?.id, true);
-
-  const { plugins, workspaceId: pluginWorkspaceId } = usePlugins();
-  const pluginLabel = usePluginLabel();
 
   if (!workspace) return null;
 
   const homeUrl = `/dashboard/workspace/${workspace.id}`;
-  const unreadCount = notifications.filter(
-    (notification) => !notification.isRead,
-  ).length;
 
   const navItems: NavItem[] = [
     { title: t("navigation:sidebar.home"), icon: House, url: homeUrl },
-    {
-      title: t("navigation:sidebar.inbox"),
-      icon: Inbox,
-      url: `${homeUrl}/inbox`,
-      count: unreadCount,
-      emphasizeCount: true,
-    },
-    {
-      title: t("navigation:sidebar.myTasks"),
-      icon: CircleCheck,
-      url: `${homeUrl}/my-tasks`,
-      count: assignedTasks?.total,
-    },
-    {
-      title: t("navigation:sidebar.members"),
-      icon: Users,
-      url: `${homeUrl}/members`,
-    },
-    ...(pluginWorkspaceId === workspace.id
-      ? selectContributions(plugins, "pages").map(({ scope, item }) => ({
-          title: pluginLabel(scope.id, item.title),
-          icon: item.icon ?? Puzzle,
-          url: `/dashboard/workspace/${workspace.id}/plugin/${encodeURIComponent(scope.id)}/${encodeURIComponent(item.id)}`,
-        }))
-      : []),
   ];
 
   // Invitations to other workspaces only matter while one is waiting.

@@ -28,6 +28,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useReorderTasks } from "@/hooks/mutations/task/use-reorder-tasks";
 import { useTaskViewShortcuts } from "@/components/project/task-view-keys/use-task-view-shortcuts";
 import { useProjectBackground } from "@/hooks/use-project-background";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import { EASE_OUT_CSS } from "@/lib/motion";
 import { useBackgroundStore } from "@/store/background";
@@ -36,6 +37,7 @@ import type { ProjectWithTasks } from "@/types/project";
 import type Task from "@/types/task";
 import BulkToolbar from "../bulk-selection/bulk-toolbar";
 import Column from "./column";
+import { AddColumnCard } from "./column/add-column-card";
 import TaskCardContent from "./task-card/task-card-content";
 import { type BoardMove, useBoardMoveQueue } from "./use-board-move-queue";
 import { previewBoardMoves } from "./preview-board-moves";
@@ -78,6 +80,8 @@ function KanbanBoard({
     move: BoardMove;
   } | null>(null);
   const { t } = useTranslation();
+  const { canUpdateProjects } = useWorkspacePermission();
+  const canEditColumns = Boolean(canUpdateProjects?.());
   const { mutate: reorder, isPending: isReordering } = useReorderTasks();
   const background = useProjectBackground({
     backgroundVersion: project.backgroundVersion,
@@ -328,6 +332,11 @@ function KanbanBoard({
                 </div>
               </div>
             ))}
+            {canEditColumns && (
+              <div className="max-w-96 min-w-[min(20rem,calc(100vw-4.5rem))] shrink-0 snap-start">
+                <AddColumnCard projectId={project.id} />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -407,6 +416,11 @@ function KanbanBoard({
                 />
               </div>
             ))}
+            {canEditColumns && (
+              <div className="max-w-96 min-w-[min(20rem,calc(100vw-4.5rem))] shrink-0 snap-start">
+                <AddColumnCard projectId={project.id} />
+              </div>
+            )}
           </div>
         </div>
       </div>
